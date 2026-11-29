@@ -19,7 +19,7 @@ export const router = createBrowserRouter([
                 index: true,
                 path: "/",
                 Component: Home,
-                loader: () => fetch('booksData.json').then(res => res.json()),
+                loader: () => fetch(import.meta.env.BASE_URL + 'booksData.json').then(res => res.json()),
 
             },
             {
@@ -33,7 +33,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/bookDetails/:id",
-                loader: () => fetch('booksData.json').then(res => res.json()),
+                loader: () => fetch(import.meta.env.BASE_URL + 'booksData.json').then(res => res.json()),
                 Component: BookDetails
             }
         ]
